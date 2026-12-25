@@ -1,0 +1,29 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<footer id="footer" class="relative isolate overflow-hidden bg-dark-background text-dark-foreground" data-ps="src/components/Footer.astro:ikmf33">
+  <div class="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28" data-ps="src/components/Footer.astro:p4vf88">
+    <div class="flex flex-col gap-12 md:flex-row md:items-end md:justify-between" data-ps="src/components/Footer.astro:p4vf89">
+      <div class="relative max-w-md" data-ps="src/components/Footer.astro:p4vf8a">
+
+        <p class="font-display text-h2 text-dark-foreground" data-ps="src/components/Footer.astro:euol">{SITE.name}</p>
+        <p class="mt-4 text-lg text-dark-muted-foreground" data-ps="src/components/Footer.astro:euom">Paid, relaxed portrait sessions. No experience needed.</p>
+      </div>
+
+      <nav aria-label="Footer" class="flex flex-col gap-4 text-base md:items-end" data-ps="src/components/Footer.astro:dr9u8e">
+        <a href="#hero" class="text-dark-foreground transition-colors duration-300 hover:text-dark-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-foreground" data-ps="src/components/Footer.astro:7gqc0g">Home</a>
+        <a href="#faq" class="text-dark-foreground transition-colors duration-300 hover:text-dark-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-foreground" data-ps="src/components/Footer.astro:7gqc0h">FAQs</a>
+        <a href="#about" class="text-dark-foreground transition-colors duration-300 hover:text-dark-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-foreground" data-ps="src/components/Footer.astro:7gqc0i">About</a>
+      </nav>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-4 border-t border-dark-border pt-6 text-sm text-dark-muted-foreground md:flex-row md:items-center md:justify-between" data-ps="src/components/Footer.astro:p4vf8b">
+      <p data-ps="src/components/Footer.astro:euon">&copy; <span data-ps="src/components/Footer.astro:abywzx">{new Date().getFullYear()}</span> {SITE.name}</p>
+      <a href="#hero" class="group inline-flex items-center gap-3 text-dark-foreground transition-colors duration-300 hover:text-dark-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-foreground active:scale-[0.97] motion-reduce:transform-none" data-ps="src/components/Footer.astro:7gqc0j">
+        <span data-ps="src/components/Footer.astro:abywzy">Back to top</span>
+        <span aria-hidden="true" class="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transform-none" data-ps="src/components/Footer.astro:hzwfpi">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>

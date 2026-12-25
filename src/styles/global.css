@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@plugin "@tailwindcss/typography";
+
+:root {
+  --font-label: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Newsreader', system-ui, sans-serif;
+  /* Layout - update if nav padding/structure changes */
+  --nav-height: 64px;
+
+  /* Typography — edit fonts.css to change the font files loaded. */
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  /* Page — these follow the page's polarity (light or dark) */
+  --color-background: hsl(42 29% 94%);
+  --color-foreground: hsl(204 17% 17%);
+  --color-muted-foreground: hsl(204 10% 38%);
+  --color-border: hsl(39 15% 77%);
+  --color-surface: hsl(42 33% 97%);
+
+  /* Primary brand */
+  --color-primary: hsl(202 36% 32%);
+  --color-primary-foreground: hsl(42 33% 97%);
+  --color-primary-hover: hsl(202 39% 24%);
+
+  /* Secondary brand */
+  --color-secondary: hsl(202 17% 85%);
+  --color-secondary-foreground: hsl(204 28% 21%);
+  --color-secondary-hover: hsl(202 19% 78%);
+
+  /* Dark sections (hero, footer, CTA blocks) — canonical names mirror the light
+     family with a `dark-` prefix: background→dark-background, muted-foreground→dark-muted-foreground. */
+  --color-dark-background: hsl(204 30% 17%);
+  --color-dark-foreground: hsl(42 29% 94%);
+  --color-dark-muted-foreground: hsl(202 14% 73%);
+  --color-dark-border: hsl(204 18% 32%);
+
+  /* Status */
+  --color-success: hsl(151 28% 32%);
+  --color-error: hsl(7 46% 40%);
+  --color-warning: hsl(36 64% 35%);
+
+  /* Heading type scale — fluid clamp(min, preferred, max): scales smoothly between
+     breakpoints and is HARD-CAPPED so display headings can't overflow or jump.
+     Default = "standard" tier; the build may overwrite these 3 per the DESIGN.md scale. */
+  --text-h1: clamp(2rem, 0.9rem + 3.6vw, 4rem); /* ~32 → 64px */
+  --text-h2: clamp(1.625rem, 1.1rem + 1.8vw, 2.5rem); /* ~26 → 40px */
+  --text-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); /* ~20 → 26px */
+  --text-h4: clamp(1.125rem, 1rem + 0.25vw, 1.1875rem); /* ~18 → 19px, titles in narrow cards */
+  --text-display: clamp(2.5rem, 1.5rem + 5.5vw, 6rem); /* ~40 → 96px, a short hero statement only */
+}
+
+@theme {
+  --font-label: var(--font-label);
+  --font-display: var(--font-display);
+  /* Mirrors only: set colour values in :root above, never here. */
+  --font-sans: var(--font-sans);
+
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-surface: var(--color-surface);
+
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-primary-hover: var(--color-primary-hover);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-secondary-hover: var(--color-secondary-hover);
+
+  --color-dark-background: var(--color-dark-background);
+  --color-dark-foreground: var(--color-dark-foreground);
+  --color-dark-muted-foreground: var(--color-dark-muted-foreground);
+  --color-dark-border: var(--color-dark-border);
+  /* Legacy aliases (back-compat) — canonical names are dark-background / dark-muted-foreground.
+     bg-dark / text-dark-muted keep working, sourced from the canonical vars above. */
+  --color-dark: var(--color-dark-background);
+  --color-dark-muted: var(--color-dark-muted-foreground);
+
+  --color-success: var(--color-success);
+  --color-error: var(--color-error);
+  --color-warning: var(--color-warning);
+
+  /* Heading utilities: text-display / text-h1…h4 (fluid + capped, with paired line-heights). */
+  --text-h1: var(--text-h1);
+  --text-h1--line-height: 1.08;
+  --text-h2: var(--text-h2);
+  --text-h2--line-height: 1.15;
+  --text-h3: var(--text-h3);
+  --text-h3--line-height: 1.3;
+  --text-h4: var(--text-h4);
+  --text-h4--line-height: 1.35;
+  --text-display: var(--text-display);
+  --text-display--line-height: 0.98;
+}
+
+/* Element defaults sit in Tailwind's base layer, so a utility on the element
+   (whitespace-nowrap, text-balance, overflow-x-auto, ...) always wins. Unlayered,
+   `text-wrap: pretty` here overrode whitespace-nowrap and wrapped every ticker. */
+@layer base {
+  /* Prevent horizontal scrolling on all devices */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-padding-top: var(--nav-height);
+    scroll-behavior: smooth;
+  }
+
+  /* Apply theme colors globally */
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  /* Headings: balanced lines, words stay whole (a soft hyphen still breaks); only a word wider than its line breaks. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    hyphens: manual;
+    min-width: 0;
+  }
+
+  /* Body text - 'pretty' prevents widows, 'hyphens' handles long compound words in body columns */
+  p,
+  li {
+    text-wrap: pretty;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    hyphenate-limit-chars: 12 4 3;
+  }
+}
+
+/* Typography plugin - use theme variables */
+.prose {
+  --tw-prose-body: var(--color-foreground);
+  --tw-prose-headings: var(--color-foreground);
+  --tw-prose-lead: var(--color-muted-foreground);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-foreground);
+  --tw-prose-counters: var(--color-muted-foreground);
+  --tw-prose-bullets: var(--color-muted-foreground);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-foreground);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-captions: var(--color-muted-foreground);
+  --tw-prose-code: var(--color-foreground);
+  --tw-prose-pre-code: var(--color-foreground);
+  --tw-prose-pre-bg: var(--color-surface);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Pages cross-fade when a visitor moves between them. Browsers without
+   support load the next page as usual. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Remark TOC Plugin Styles */
+.remark-toc {
+  @apply mb-8 rounded-xl border p-6;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.remark-toc-title {
+  @apply mb-4 text-lg font-bold;
+  color: var(--color-foreground);
+}
+.remark-toc ul {
+  @apply m-0 list-none space-y-2 p-0 text-sm;
+}
+.remark-toc li a {
+  @apply block py-1 font-semibold transition-colors hover:underline;
+  color: var(--color-foreground);
+}
+.remark-toc li.remark-toc-sub {
+  @apply ml-4;
+}
+.remark-toc li.remark-toc-sub a {
+  @apply font-normal;
+  color: var(--color-muted-foreground);
+}

@@ -1,0 +1,36 @@
+---
+// A round badge whose text runs once around the circle and turns slowly
+// (still under reduced motion). The text is repeated with dots to fill it.
+export interface Props {
+  text: string;
+  /** Diameter in px. */
+  size?: number;
+  /** Colour tokens of the disc and the text. */
+  colour?: string;
+  ink?: string;
+  href?: string;
+}
+
+const { text, size = 104, colour = 'surface', ink = 'foreground', href } = Astro.props;
+const radius = 38;
+const circumference = 2 * Math.PI * radius;
+const unit = `${text.trim()} · `;
+const repeats = Math.max(1, Math.round(36 / unit.length));
+const ring = unit.repeat(repeats);
+const id = `badge-${Math.abs([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href}
+  aria-label={text}
+  class="inline-grid shrink-0 place-items-center rounded-full"
+  style={`width:${size}px;height:${size}px;background:var(--color-${colour});color:var(--color-${ink})`}
+>
+  <svg viewBox="0 0 100 100" aria-hidden="true" class="size-full motion-safe:animate-[spin_24s_linear_infinite]">
+    <defs><path id={id} d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+    <text font-size="9" letter-spacing="1" fill="currentColor" style="text-transform: uppercase">
+      <textPath href={`#${id}`} textLength={circumference.toFixed(1)} lengthAdjust="spacingAndGlyphs">{ring}</textPath>
+    </text>
+  </svg>
+</Tag>

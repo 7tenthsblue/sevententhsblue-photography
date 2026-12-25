@@ -1,0 +1,27 @@
+---
+// A curved join drawn above its section, in that section's own colour.
+// Put it first inside a `relative` section; the section above keeps bottom
+// padding at least as tall as the edge.
+export interface Props {
+  /** The section's colour token, e.g. "surface" for bg-surface. */
+  colour: string;
+  shape?: 'wave' | 'arc' | 'tilt';
+}
+
+const { colour, shape = 'wave' } = Astro.props;
+const paths = {
+  wave: 'M0,80 C360,0 1080,160 1440,40 L1440,120 L0,120 Z',
+  arc: 'M0,120 Q720,-40 1440,120 Z',
+  tilt: 'M0,120 L1440,20 L1440,120 Z',
+};
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 1440 120"
+  preserveAspectRatio="none"
+  class="pointer-events-none absolute inset-x-0 bottom-full -mb-px block h-16 w-full md:h-28"
+  style={`fill: var(--color-${colour})`}
+>
+  <path d={paths[shape]} />
+</svg>

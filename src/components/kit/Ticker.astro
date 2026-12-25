@@ -1,0 +1,22 @@
+---
+// A row of words for the ticker scene: the content is shown twice so the loop
+// joins. Each copy must be wider than the screen; raise repeat for short content.
+// Add the scene with addScene("ticker") on animationId.
+export interface Props {
+  animationId: string;
+  /** Times the content repeats within each copy. */
+  repeat?: number;
+  class?: string;
+}
+
+const { animationId, repeat = 2, class: className } = Astro.props;
+const html = await Astro.slots.render('default');
+const copy = Array.from({ length: Math.max(1, repeat) }, () => html).join('');
+---
+
+<div class:list={['overflow-x-clip', className]} data-ps="src/components/kit/Ticker.astro:whicya">
+  <div data-ps-animation-id={animationId} class="flex w-max gap-12 whitespace-nowrap" data-ps="src/components/kit/Ticker.astro:whicyb">
+    <div class="flex shrink-0 gap-12" set:html={copy} />
+    <div class="flex shrink-0 gap-12" aria-hidden="true" set:html={copy} />
+  </div>
+</div>

@@ -1,0 +1,33 @@
+{
+  "name": "stunning-astro-template",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.2.1",
+    "@astrojs/mdx": "7.0.8",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
+    "altcha": "^3.8.0",
+    "animejs": "4.5.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "7.3.5",
+    "cheerio": "^1.2.0",
+    "glob": "^13.0.6",
+    "tailwindcss": "^4.3.0",
+    "zod": "4.4.3",
+    "@tailwindcss/typography": "^0.5.19",
+    "@astrojs/cloudflare": "^14.1.4",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,25 @@
+---
+// A photo printed with a white border, a slight tilt and a strip of tape.
+// A caption, if any, goes between the tags.
+export interface Props {
+  src: string;
+  alt: string;
+  srcset?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  tilt?: 'left' | 'right' | 'none';
+  class?: string;
+}
+
+const { src, alt, srcset, sizes, width, height, tilt = 'left', class: className } = Astro.props;
+const tilts = { left: '-rotate-2', right: 'rotate-2', none: '' };
+---
+
+<figure class:list={['relative bg-white p-3 pb-4 shadow-lg', tilts[tilt], className]}>
+  <span aria-hidden="true" class="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-1 bg-primary/25 shadow-sm" data-ps="src/components/kit/TapedPrint.astro:6twd6v"></span>
+  <img src={src} srcset={srcset} sizes={sizes} width={width} height={height} alt={alt} loading="lazy" decoding="async" class="block h-auto w-full object-cover" data-ps="src/components/kit/TapedPrint.astro:iuv5da" />
+  {Astro.slots.has('default') && (
+    <figcaption class="mt-2 text-sm text-neutral-700"><slot /></figcaption>
+  )}
+</figure>

@@ -1,0 +1,25 @@
+---
+// A colour block that covers its content as it enters and slides off as it
+// comes up the screen. Wraps a photo or heading; add the wipe scene with
+// addScene("wipe") on animationId (options.distance "-101%" with from="left").
+export interface Props {
+  animationId: string;
+  /** Colour token of the block, e.g. "primary". */
+  colour?: string;
+  from?: 'right' | 'left';
+  class?: string;
+}
+
+const { animationId, colour = 'primary', from = 'right', class: className } = Astro.props;
+const starts = { right: 'translate-x-full', left: '-translate-x-full' };
+---
+
+<div class:list={['relative overflow-hidden', className]} data-ps="src/components/kit/WipeFrame.astro:koebms">
+  <slot />
+  <div
+    data-ps-animation-id={animationId}
+    aria-hidden="true"
+    class:list={['absolute inset-0', starts[from]]}
+    style={`background: var(--color-${colour})`}
+   data-ps="src/components/kit/WipeFrame.astro:koebmt"></div>
+</div>

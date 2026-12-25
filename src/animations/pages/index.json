@@ -1,0 +1,249 @@
+{
+  "animations": [
+    {
+      "alternate": false,
+      "composition": {
+        "count": 1,
+        "kind": "maskedMedia"
+      },
+      "conversion": "converted",
+      "enabled": true,
+      "id": "hero-moment",
+      "label": "Open directly on the complete studio landscape. Hold the window, cover",
+      "reducedMotion": "authored",
+      "repeat": 0,
+      "source": {
+        "adapter": "pagesmith",
+        "fingerprint": "",
+        "location": "editor",
+        "url": ""
+      },
+      "tracks": [
+        {
+          "atMs": 0,
+          "delayMs": 0,
+          "durationMs": 1000,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "72%",
+          "id": "maskedMedia-1",
+          "property": "--ps-feather",
+          "targetId": "hero-moment",
+          "to": "18%"
+        }
+      ],
+      "trigger": {
+        "clamp": true,
+        "end": {
+          "element": 0.55,
+          "viewport": 0
+        },
+        "kind": "scroll",
+        "smoothingMs": 180,
+        "start": {
+          "element": 0.15,
+          "viewport": 0.85
+        },
+        "targetId": "hero-moment"
+      },
+      "userModified": true,
+      "verification": "unverified"
+    },
+    {
+      "alternate": false,
+      "composition": {
+        "count": 2,
+        "kind": "chapters"
+      },
+      "conversion": "converted",
+      "enabled": true,
+      "id": "faq-moment",
+      "label": "Reveal the blue-grey stool edge, cream fabric and working hands in a s",
+      "reducedMotion": "authored",
+      "repeat": 0,
+      "source": {
+        "adapter": "pagesmith",
+        "fingerprint": "",
+        "location": "editor",
+        "url": ""
+      },
+      "tracks": [
+        {
+          "atMs": 700,
+          "delayMs": 0,
+          "durationMs": 600,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "0%",
+          "id": "chapters-1",
+          "property": "--ps-left",
+          "targetId": "faq-moment-group",
+          "to": "100%"
+        },
+        {
+          "atMs": 700,
+          "delayMs": 0,
+          "durationMs": 600,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "100%",
+          "id": "chapters-2",
+          "property": "--ps-right",
+          "targetId": "faq-moment-group-3",
+          "to": "0%"
+        },
+        {
+          "atMs": 1900,
+          "delayMs": 0,
+          "durationMs": 100,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "0%",
+          "id": "chapters-3",
+          "property": "--ps-right",
+          "targetId": "faq-moment-group-3",
+          "to": "0%"
+        }
+      ],
+      "trigger": {
+        "clamp": true,
+        "end": {
+          "element": 1,
+          "viewport": 1
+        },
+        "kind": "scroll",
+        "start": {
+          "element": 0,
+          "viewport": 0
+        },
+        "targetId": "faq-moment"
+      },
+      "userModified": true,
+      "verification": "unverified"
+    },
+    {
+      "alternate": false,
+      "composition": {
+        "count": 2,
+        "kind": "chapters"
+      },
+      "conversion": "converted",
+      "enabled": true,
+      "id": "about-moment",
+      "label": "Replace the close weave with the overhead worktable. Reveal the coiled",
+      "reducedMotion": "authored",
+      "repeat": 0,
+      "source": {
+        "adapter": "pagesmith",
+        "fingerprint": "",
+        "location": "editor",
+        "url": ""
+      },
+      "tracks": [
+        {
+          "atMs": 700,
+          "delayMs": 0,
+          "durationMs": 600,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "0%",
+          "id": "chapters-1",
+          "property": "--ps-left",
+          "targetId": "about-moment-group",
+          "to": "100%"
+        },
+        {
+          "atMs": 700,
+          "delayMs": 0,
+          "durationMs": 600,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "100%",
+          "id": "chapters-2",
+          "property": "--ps-right",
+          "targetId": "about-moment-group-6",
+          "to": "0%"
+        },
+        {
+          "atMs": 1900,
+          "delayMs": 0,
+          "durationMs": 100,
+          "ease": "cubic-bezier(0.45, 0, 0.25, 1)",
+          "from": "0%",
+          "id": "chapters-3",
+          "property": "--ps-right",
+          "targetId": "about-moment-group-6",
+          "to": "0%"
+        }
+      ],
+      "trigger": {
+        "clamp": true,
+        "end": {
+          "element": 1,
+          "viewport": 1
+        },
+        "kind": "scroll",
+        "start": {
+          "element": 0,
+          "viewport": 0
+        },
+        "targetId": "about-moment"
+      },
+      "userModified": true,
+      "verification": "unverified"
+    }
+  ],
+  "pageId": "index",
+  "renderer": "animejs-4.5",
+  "revision": 1,
+  "targets": [
+    {
+      "elementIds": [
+        "hero-moment"
+      ],
+      "id": "hero-moment",
+      "sourceSelector": "[data-ps-animation-id=\"hero-moment\"]"
+    },
+    {
+      "elementIds": [
+        "faq-moment"
+      ],
+      "id": "faq-moment",
+      "sourceSelector": "[data-ps-animation-id=\"faq-moment\"]"
+    },
+    {
+      "elementIds": [
+        "faq-moment"
+      ],
+      "id": "faq-moment-group",
+      "selector": "[data-ps-beat=\"1\"]",
+      "sourceSelector": "[data-ps-animation-id=\"faq-moment\"] [data-ps-beat=\"1\"]"
+    },
+    {
+      "elementIds": [
+        "faq-moment"
+      ],
+      "id": "faq-moment-group-3",
+      "selector": "[data-ps-beat=\"2\"]",
+      "sourceSelector": "[data-ps-animation-id=\"faq-moment\"] [data-ps-beat=\"2\"]"
+    },
+    {
+      "elementIds": [
+        "about-moment"
+      ],
+      "id": "about-moment",
+      "sourceSelector": "[data-ps-animation-id=\"about-moment\"]"
+    },
+    {
+      "elementIds": [
+        "about-moment"
+      ],
+      "id": "about-moment-group",
+      "selector": "[data-ps-beat=\"1\"]",
+      "sourceSelector": "[data-ps-animation-id=\"about-moment\"] [data-ps-beat=\"1\"]"
+    },
+    {
+      "elementIds": [
+        "about-moment"
+      ],
+      "id": "about-moment-group-6",
+      "selector": "[data-ps-beat=\"2\"]",
+      "sourceSelector": "[data-ps-animation-id=\"about-moment\"] [data-ps-beat=\"2\"]"
+    }
+  ],
+  "version": 1
+}

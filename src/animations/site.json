@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "revision": 0,
+  "style": {
+    "timings": {
+      "quick": 300,
+      "standard": 1400,
+      "slow": 1600
+    },
+    "ease": "cubic-bezier(0.25, 0.14, 0.18, 1)",
+    "distance": "80px",
+    "staggerMs": 120
+  },
+  "patterns": [
+    {
+      "id": "section-entrance",
+      "label": "Section entrance",
+      "preset": "fadeUp",
+      "trigger": "enter",
+      "timing": "standard",
+      "clipRise": true
+    },
+    {
+      "id": "card-stagger",
+      "label": "Card stagger",
+      "preset": "fadeUp",
+      "trigger": "enter",
+      "timing": "standard"
+    },
+    {
+      "id": "hero-text",
+      "label": "Hero text",
+      "preset": "slideUp",
+      "trigger": "load",
+      "timing": "slow"
+    },
+    {
+      "id": "hero-media",
+      "label": "Hero media",
+      "preset": "fade",
+      "trigger": "load",
+      "timing": "slow",
+      "delayMs": 150
+    },
+    {
+      "id": "image-reveal",
+      "label": "Image reveal",
+      "preset": "zoomIn",
+      "trigger": "enter",
+      "timing": "slow"
+    },
+    {
+      "id": "heading-reveal",
+      "label": "Heading reveal",
+      "preset": "revealLines",
+      "trigger": "enter",
+      "timing": "slow"
+    },
+    {
+      "id": "hover-lift",
+      "label": "Hover lift",
+      "preset": "lift",
+      "trigger": "hover",
+      "timing": "quick",
+      "ease": "outQuad",
+      "distance": "4px"
+    },
+    {
+      "id": "hover-grow",
+      "label": "Hover grow",
+      "preset": "grow",
+      "trigger": "hover",
+      "timing": "quick",
+      "ease": "outQuad"
+    }
+  ]
+}

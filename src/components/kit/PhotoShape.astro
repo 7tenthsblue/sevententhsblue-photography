@@ -1,0 +1,27 @@
+---
+// A photo in a soft shape. Size it with class (width; the shape sets the height).
+export interface Props {
+  src: string;
+  alt: string;
+  srcset?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  shape?: 'capsule' | 'arch' | 'blob' | 'circle';
+  class?: string;
+  /** data-ps-animation-id, for a scene or entrance on the photo. */
+  animationId?: string;
+}
+
+const { src, alt, srcset, sizes, width, height, shape = 'arch', class: className, animationId } = Astro.props;
+const shapes = {
+  capsule: 'aspect-[3/4] rounded-full',
+  arch: 'aspect-[3/4] rounded-t-full',
+  blob: 'aspect-square rounded-[62%_38%_54%_46%/49%_58%_42%_51%]',
+  circle: 'aspect-square rounded-full',
+};
+---
+
+<div data-ps-animation-id={animationId} class:list={['overflow-hidden', shapes[shape], className]} data-ps="src/components/kit/PhotoShape.astro:xroiku">
+  <img src={src} srcset={srcset} sizes={sizes} width={width} height={height} alt={alt} loading="lazy" decoding="async" class="size-full object-cover" data-ps="src/components/kit/PhotoShape.astro:3wfjxl" />
+</div>

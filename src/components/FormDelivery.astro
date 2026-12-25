@@ -1,0 +1,34 @@
+---
+// Place inside a static Pagesmith email form. The parent owns the fields,
+// hidden _formId (read by the editor), submit button and translated messages.
+interface Props {
+  sending: string;
+  success: string;
+  error: string;
+  class?: string;
+}
+
+const { sending, success, error, class: className } = Astro.props;
+---
+
+<ps-form-delivery
+  data-sending={sending}
+  data-success={success}
+  data-error={error}
+>
+  <altcha-widget
+    challenge="/psapi-internal-v1/altcha/challenge"
+    display="invisible"
+    auto="off"
+  ></altcha-widget>
+  <output class={className} aria-live="polite" aria-atomic="true"></output>
+</ps-form-delivery>
+
+<script>
+  import 'altcha';
+  import { FormDelivery } from '../scripts/form-delivery';
+
+  if (!customElements.get('ps-form-delivery')) {
+    customElements.define('ps-form-delivery', FormDelivery);
+  }
+</script>

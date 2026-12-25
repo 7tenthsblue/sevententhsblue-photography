@@ -1,0 +1,58 @@
+---
+import Container from '@/components/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const photos = [
+  {
+    title: 'PG-13 Gallery',
+    src: 'https://pagesmith-cdn.com/9fa035a6/images/image00322_-1280.webp',
+    srcset: 'https://pagesmith-cdn.com/9fa035a6/images/image00322_-320.webp 320w, https://pagesmith-cdn.com/9fa035a6/images/image00322_-640.webp 640w, https://pagesmith-cdn.com/9fa035a6/images/image00322_-768.webp 768w, https://pagesmith-cdn.com/9fa035a6/images/image00322_-1024.webp 1024w, https://pagesmith-cdn.com/9fa035a6/images/image00322_-1280.webp 1280w',
+    href: 'https://pagesmith-cdn.com/9fa035a6/images/image00322_-original.png',
+    alt: 'PG-13 Gallery, a portrait photograph',
+  },
+  {
+    title: '18+ Gallery',
+    src: 'https://pagesmith-cdn.com/9fa035a6/images/image00305_-1280.webp',
+    srcset: 'https://pagesmith-cdn.com/9fa035a6/images/image00305_-320.webp 320w, https://pagesmith-cdn.com/9fa035a6/images/image00305_-640.webp 640w, https://pagesmith-cdn.com/9fa035a6/images/image00305_-768.webp 768w, https://pagesmith-cdn.com/9fa035a6/images/image00305_-1024.webp 1024w, https://pagesmith-cdn.com/9fa035a6/images/image00305_-1280.webp 1280w',
+    href: 'https://pagesmith-cdn.com/9fa035a6/images/image00305_-original.png',
+    alt: '18+ Gallery, a portrait photograph',
+  },
+];
+---
+
+<BaseLayout
+  title={`Muses Sought | ${SITE.name}`}
+  description="Muses Sought galleries from SevenTenthsBlue Photography."
+  type="website"
+>
+  <section class="bg-background" data-ps="src/pages/muses-sought.astro:3j38ye">
+    <Container class="pt-36 pb-24">
+      <h1 class="font-display text-h2 text-foreground" data-ps="src/pages/muses-sought.astro:fm8nus">Muses Sought</h1>
+      <div class="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8" data-ps="src/pages/muses-sought.astro:de0hq7">
+        {photos.map((photo, __psIdx) => (
+          <figure class="flex flex-col gap-6">
+            <div data-ps={`src/pages/muses-sought.astro:de0hq8-${__psIdx}`}>
+              <a
+                href={photo.href}
+                class="group inline-flex items-center gap-3 bg-primary px-6 py-3 text-primary-foreground transition-colors duration-300 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:scale-[0.97] motion-reduce:transform-none"
+               data-ps={`src/pages/muses-sought.astro:2hmhi1-${__psIdx}`}>
+                <span data-ps={`src/pages/muses-sought.astro:c2o1cu-${__psIdx}`}>{photo.title}</span>
+                <span aria-hidden="true" class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transform-none" data-ps={`src/pages/muses-sought.astro:c2o1ct-${__psIdx}`}>→</span>
+              </a>
+            </div>
+            <img
+              src={photo.src}
+              srcset={photo.srcset}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              alt={photo.alt}
+              width="1280"
+              height="1600"
+              loading="lazy"
+              class="block aspect-[4/5] w-full object-cover" data-ps={`src/pages/muses-sought.astro:gh8gx3-${__psIdx}`} />
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

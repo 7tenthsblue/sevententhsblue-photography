@@ -1,0 +1,22 @@
+---
+// An inked stamp mark around short text: <Stamp>Roasted in Bristol</Stamp>.
+export interface Props {
+  shape?: 'round' | 'rect';
+  /** Colour token of the ink, e.g. "primary". */
+  colour?: string;
+  class?: string;
+}
+
+const { shape = 'round', colour = 'primary', class: className } = Astro.props;
+const shapes = {
+  round: 'size-28 rounded-full p-3 text-center',
+  rect: 'px-4 py-2',
+};
+---
+
+<span
+  class:list={['inline-grid -rotate-6 place-items-center border-2 border-current text-xs font-bold tracking-[0.18em] uppercase leading-tight opacity-90', shapes[shape], className]}
+  style={`color: var(--color-${colour}); outline: 1px solid currentColor; outline-offset: 3px`}
+ data-ps="src/components/kit/Stamp.astro:gasgkw">
+  <slot />
+</span>

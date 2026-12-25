@@ -1,0 +1,74 @@
+---
+import Container from '@/components/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const photos = [
+  {
+    title: 'Muses Captured',
+    src: 'https://pagesmith-cdn.com/9fa035a6/images/DSC00701-1280.webp',
+    srcset: 'https://pagesmith-cdn.com/9fa035a6/images/DSC00701-320.webp 320w, https://pagesmith-cdn.com/9fa035a6/images/DSC00701-640.webp 640w, https://pagesmith-cdn.com/9fa035a6/images/DSC00701-768.webp 768w, https://pagesmith-cdn.com/9fa035a6/images/DSC00701-1024.webp 1024w, https://pagesmith-cdn.com/9fa035a6/images/DSC00701-1280.webp 1280w',
+    href: '/muses-captured/',
+    page: '/muses-captured/',
+    alt: 'Muses Captured, a portrait photograph',
+  },
+  {
+    title: 'Muses Sought',
+    src: 'https://pagesmith-cdn.com/9fa035a6/images/image00108-1280.webp',
+    srcset: 'https://pagesmith-cdn.com/9fa035a6/images/image00108-320.webp 320w, https://pagesmith-cdn.com/9fa035a6/images/image00108-640.webp 640w, https://pagesmith-cdn.com/9fa035a6/images/image00108-768.webp 768w, https://pagesmith-cdn.com/9fa035a6/images/image00108-1024.webp 1024w, https://pagesmith-cdn.com/9fa035a6/images/image00108-1280.webp 1280w',
+    href: '/muses-sought/',
+    page: '/muses-sought/',
+    alt: 'Muses Sought, a portrait photograph',
+  },
+];
+---
+
+<BaseLayout
+  title={`Gallery | ${SITE.name}`}
+  description="Portrait photographs from SevenTenthsBlue Photography."
+  type="website"
+>
+  <section class="bg-background" data-ps="src/pages/gallery.astro:yyevem">
+    <Container class="pt-36 pb-24">
+      <h1 class="font-display text-h2 text-foreground" data-ps="src/pages/gallery.astro:rpwpws">Gallery</h1>
+      <div class="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8" data-ps="src/pages/gallery.astro:5r9mu1">
+        {photos.map((photo, __psIdx) => (
+          <figure class="flex flex-col gap-6">
+            <div data-ps={`src/pages/gallery.astro:5r9mu0-${__psIdx}`}>
+              <a
+                href={photo.href}
+                class="group inline-flex items-center gap-3 bg-primary px-6 py-3 text-primary-foreground transition-colors duration-300 hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:scale-[0.97] motion-reduce:transform-none"
+               data-ps={`src/pages/gallery.astro:b66pa7-${__psIdx}`}>
+                <span data-ps={`src/pages/gallery.astro:f1tlkm-${__psIdx}`}>{photo.title}</span>
+                <span aria-hidden="true" class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transform-none" data-ps={`src/pages/gallery.astro:f1tlkl-${__psIdx}`}>→</span>
+              </a>
+            </div>
+            {photo.page ? (
+              <a href={photo.page} class="block" data-ps={`src/pages/gallery.astro:b66pa0-${__psIdx}`}>
+                <img
+                  src={photo.src}
+                  srcset={photo.srcset}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={photo.alt}
+                  width="1280"
+                  height="1600"
+                  loading="lazy"
+                  class="block aspect-[4/5] w-full object-cover" data-ps={`src/pages/gallery.astro:zelght-${__psIdx}`} />
+              </a>
+            ) : (
+              <img
+                src={photo.src}
+                srcset={photo.srcset}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                alt={photo.alt}
+                width="1280"
+                height="1600"
+                loading="lazy"
+                class="block aspect-[4/5] w-full object-cover" data-ps={`src/pages/gallery.astro:zelght-${__psIdx}`} />
+            )}
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import { SITE } from '@/config/site';
+
+const onGallery = Astro.url.pathname.replace(/\/$/, '') === '/gallery';
+const onMusesSought = Astro.url.pathname.replace(/\/$/, '') === '/muses-sought';
+const onMusesCaptured = Astro.url.pathname.replace(/\/$/, '') === '/muses-captured';
+const showHome = onMusesSought || onMusesCaptured;
+const galleryLink = onGallery
+  ? { href: '/', label: 'Home' }
+  : { href: '/gallery', label: 'Gallery' };
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 bg-background/80 backdrop-blur-sm" data-ps="src/components/Navigation.astro:dt8k89">
+  <div class="mx-auto flex h-[var(--nav-height)] max-w-7xl items-center justify-between px-6 md:px-10" data-ps="src/components/Navigation.astro:gqvsde">
+    <a href="#hero" class="inline-flex items-center gap-3 font-display text-xl text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:7vkjse"><img src="https://pagesmith-cdn.com/9fa035a6/images/Logo-rotating-30-seconds.svg" alt="" width="40" height="40" class="h-10 w-10 shrink-0" aria-hidden="true" data-ps="src/components/Navigation.astro:d4d69u" />{SITE.name}</a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-8 md:flex" data-ps="src/components/Navigation.astro:m59h39">
+      {showHome && (
+        <a href="/" class="text-sm font-medium text-foreground transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5r">Home</a>
+      )}
+      <a href={galleryLink.href} class="text-sm font-medium text-foreground transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:7vkjsf">{galleryLink.label}</a>
+      <a href="#faq" class="text-sm font-medium text-foreground transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5z">FAQs</a>
+      <a href="#about" class="text-sm font-medium text-foreground transition-colors duration-200 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5y">About</a>
+    </nav>
+
+    <button
+      type="button"
+      id="nav-toggle"
+      class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+     data-ps="src/components/Navigation.astro:4mvad">
+      <span data-ps="src/components/Navigation.astro:i2om6e">Menu</span>
+    </button>
+  </div>
+
+  <nav id="nav-mobile" aria-label="Mobile" class="hidden bg-background px-6 pb-6 md:hidden" hidden data-ps="src/components/Navigation.astro:m59h38">
+    <ul class="flex flex-col gap-4 pt-2">
+      {showHome && (
+        <li data-ps="src/components/Navigation.astro:fy1jfc"><a href="/" class="block py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5q">Home</a></li>
+      )}
+      <li data-ps="src/components/Navigation.astro:2wgnlu"><a href={galleryLink.href} class="block py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5x">{galleryLink.label}</a></li>
+      <li data-ps="src/components/Navigation.astro:2wgnlv"><a href="#faq" class="block py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5w">FAQs</a></li>
+      <li data-ps="src/components/Navigation.astro:2wgnlw"><a href="#about" class="block py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" data-ps="src/components/Navigation.astro:kd8n5v">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.getElementById('nav-mobile');
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    if (panel) {
+      panel.hidden = !open;
+      panel.classList.toggle('hidden', !open);
+      panel.classList.toggle('block', open);
+    }
+    if (toggle) toggle.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+  };
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  panel?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => setOpen(false)),
+  );
+</script>

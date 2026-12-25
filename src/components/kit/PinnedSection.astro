@@ -1,0 +1,39 @@
+---
+// A section that holds on screen while the page scrolls, for the pinned scenes:
+// steps (children marked data-ps-step), colour, pan (children are the row's
+// items, three to five, each filling an equal share) and grow. Add the scene
+// with addScene on animationId.
+export interface Props {
+  id: string;
+  animationId: string;
+  scene: 'steps' | 'colour' | 'pan' | 'grow';
+  /** Classes of the screen that holds: background, padding, layout. */
+  class?: string;
+}
+
+const { id, animationId, scene, class: className } = Astro.props;
+const heights = {
+  steps: 'h-[200vh] md:h-[260vh]',
+  colour: 'h-[200vh] md:h-[260vh]',
+  pan: 'h-[300vh]',
+  grow: 'h-[160vh] md:h-[220vh]',
+};
+const screens = {
+  steps: 'flex flex-col justify-center gap-6',
+  colour: 'flex items-center',
+  pan: 'flex items-center motion-reduce:overflow-x-auto',
+  grow: 'flex items-center justify-center',
+};
+---
+
+<section id={id} data-ps-animation-id={animationId} class={heights[scene]} data-ps="src/components/kit/PinnedSection.astro:cwl9w">
+  <div data-ps-pin class:list={['sticky top-0 h-screen overflow-hidden', screens[scene], className]} data-ps="src/components/kit/PinnedSection.astro:b8d6eb">
+    {scene === 'pan' ? (
+      <div data-ps-pan class="flex w-[300vw] shrink-0 gap-6 px-6 *:min-w-0 *:flex-1 md:gap-10 md:px-12" data-ps="src/components/kit/PinnedSection.astro:b8d6ea">
+        <slot />
+      </div>
+    ) : (
+      <slot />
+    )}
+  </div>
+</section>
