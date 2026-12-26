@@ -1,0 +1,46 @@
+---
+import Container from '@/components/Container.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const photos: { src: string; srcset: string; href: string; alt: string }[] = [
+  {
+    src: 'https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-1024.webp',
+    srcset: 'https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-320.webp 320w, https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-640.webp 640w, https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-768.webp 768w, https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-1024.webp 1024w, https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-1536.webp 1536w',
+    href: 'https://pagesmith-cdn.com/9fa035a6/images/Landscape-0001-original.jpg',
+    alt: 'Past Muses PG-13 gallery photograph',
+  },
+];
+---
+
+<BaseLayout
+  title={`Past Muses PG-13 | ${SITE.name}`}
+  description="Past Muses PG-13 galleries from SevenTenthsBlue Photography."
+  type="website"
+>
+  <section class="bg-background" data-ps="src/pages/past-muses-pg13.astro:x0t6bt">
+    <Container class="pt-36 pb-24">
+      <h1 class="font-display text-h2 text-foreground" data-ps="src/pages/past-muses-pg13.astro:a0zvk9">Muses I’ve worked with</h1>
+      <p class="mt-6 max-w-2xl text-body text-foreground" data-ps="src/pages/past-muses-pg13.astro:q97240">
+        Select any image to view more from that session. Interested in shooting together, then explore <a href="/muses-sought/" class="underline underline-offset-4 hover:text-primary" data-ps="src/pages/past-muses-pg13.astro:qhga4s">Muses Sought</a>. First timers are always welcome.
+      </p>
+      <div class="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8" data-ps="src/pages/past-muses-pg13.astro:ft569e">
+        {photos.map((photo, __psIdx) => (
+          <figure class="flex flex-col gap-6">
+            <a href={photo.href} data-ps={`src/pages/past-muses-pg13.astro:qhga4t-${__psIdx}`}>
+              <img
+                src={photo.src}
+                srcset={photo.srcset}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                alt={photo.alt}
+                width="1536"
+                height="1024"
+                loading="lazy"
+                class="block aspect-[3/2] w-full object-cover" data-ps={`src/pages/past-muses-pg13.astro:e23sdw-${__psIdx}`} />
+            </a>
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
